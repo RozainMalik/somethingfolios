@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { FiX, FiArrowUp } from "react-icons/fi";
 import { LuBot } from "react-icons/lu";
 import { FaGithub } from "react-icons/fa";
-import { answer, suggestions } from "../bot";
+import { answer, suggestions, warmBot } from "../bot";
 import { ground } from "../ground";
 import { profile } from "../data";
 import cringe from "../assets/stickers/anya-cringe.webp";
@@ -29,26 +29,28 @@ export default function ChatBot() {
     return () => window.removeEventListener("open-bot", show);
   }, []);
 
+  // Opening the chat starts loading the meaning-search model in the background.
   useEffect(() => {
-    if (open) input.current?.focus();
+    if (open) {
+      input.current?.focus();
+      warmBot();
+    }
   }, [open]);
 
   useEffect(() => {
     list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" });
   }, [msgs, typing]);
 
-  const ask = (q) => {
+  const ask = async (q) => {
     const question = q.trim();
     if (!question || typing) return;
     setMsgs((m) => [...m, { from: "me", text: question }]);
     setText("");
     setTyping(true);
-    const reply = answer(question);
-    // A short pause so replies don't appear instantly; feels less mechanical.
-    setTimeout(() => {
-      setTyping(false);
-      setMsgs((m) => [...m, { from: "bot", ...reply }]);
-    }, 450 + Math.min(reply.text.length * 4, 700));
+    // A short minimum pause so replies don't appear instantly; feels less mechanical.
+    const [reply] = await Promise.all([answer(question), new Promise((r) => setTimeout(r, 650))]);
+    setTyping(false);
+    setMsgs((m) => [...m, { from: "bot", ...reply }]);
   };
 
   return (
