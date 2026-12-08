@@ -16,18 +16,6 @@ import Figure from "./components/Figures";
 import { ground } from "./ground";
 import { profile, interests, journey, featured, systems, publications } from "./data";
 
-// Decorative twinkles around the hero: position, colour, size, timing.
-const SPARKLES = [
-  { ch: "✦", left: "2%", top: "14%", "--c": "var(--accent)", "--s": "20px", "--d": "2.8s" },
-  { ch: "✧", left: "46%", top: "6%", "--c": "var(--sky)", "--s": "16px", "--d": "3.4s", "--dl": ".6s" },
-  { ch: "✦", left: "52%", top: "58%", "--c": "var(--lav)", "--s": "14px", "--d": "2.4s", "--dl": "1.1s" },
-  { ch: "♡", left: "38%", top: "88%", "--c": "var(--accent)", "--s": "15px", "--d": "3s", "--dl": ".3s" },
-  { ch: "✧", left: "96%", top: "22%", "--c": "var(--sun)", "--s": "18px", "--d": "2.6s", "--dl": "1.4s" },
-  { ch: "✦", left: "92%", top: "86%", "--c": "var(--mint)", "--s": "13px", "--d": "3.2s", "--dl": ".9s" },
-  // Manga sound effects
-  { ch: "POW!", sfx: true, left: "40%", top: "17%", "--c": "var(--sun-fill)", "--r": "-12deg", "--d": "3.6s" },
-  { ch: "ZOOM", sfx: true, left: "43%", top: "84%", "--c": "var(--sky)", "--r": "8deg", "--d": "4.2s", "--dl": "1.2s" },
-];
 
 const openBot = () => window.dispatchEvent(new Event("open-bot"));
 
@@ -95,12 +83,8 @@ export default function App() {
       <main>
         {/* ── Hero ─────────────────────────────────────────── */}
         <section id="top" className="hero wrap">
-          <span className="sparkles" aria-hidden="true">
-            {SPARKLES.map(({ ch, sfx, ...style }, i) => <i key={i} className={sfx ? "sfx" : undefined} style={style}>{ch}</i>)}
-          </span>
           <div className="hero__grid">
             <div>
-              <p className="hero__meta">{profile.meta.join("  ·  ")}</p>
               <Box id="top" label="person" show as="h1" className="hero__name">
                 {profile.first}<br /><em>{profile.last}</em>
               </Box>
@@ -126,6 +110,7 @@ export default function App() {
             </div>
 
             <div className="demo-wrap">
+              <span className="demo-note" aria-hidden="true">watch it find things ↘</span>
               <span className="demo-peek"><Sticker src={anyaPeek} kind="peek" w={420} h={351} /></span>
               <GroundingDemo />
             </div>
@@ -134,7 +119,7 @@ export default function App() {
 
         {/* ── §1 Abstract ─────────────────────────────────── */}
         <section id="about" className="wrap sec">
-          <SectionHead n="1" title="Abstract" sticker={{ src: anyaCringe, kind: "cringe", w: 240, h: 257 }} />
+          <SectionHead n="1" title="Abstract" note="the short version" sticker={{ src: anyaCringe, kind: "cringe", w: 240, h: 257 }} />
           <Box id="about" label="about" className="abstract reveal">
             <p className="abstract__lead">
               I'm a B.Tech student in Information Technology at the{" "}
@@ -161,7 +146,7 @@ export default function App() {
 
         {/* ── §2 Trajectory ───────────────────────────────── */}
         <section id="journey" className="wrap sec">
-          <SectionHead n="2" title="Trajectory" sticker={{ src: mikasa, kind: "mikasa", w: 360, h: 373 }} />
+          <SectionHead n="2" title="Trajectory" note="how I got here" sticker={{ src: mikasa, kind: "mikasa", w: 360, h: 373 }} />
           <Box id="journey" label="journey" as="ol" className="traj">
             {journey.map((s, i) => (
               <li key={i} className={`traj__step reveal ${s.current ? "is-current" : ""}`}>
@@ -188,7 +173,7 @@ export default function App() {
 
         {/* ── §3 Projects ─────────────────────────────────── */}
         <section id="projects" className="wrap sec">
-          <SectionHead n="3" title="Projects" sticker={{ src: maomaoPoint, kind: "point", w: 380, h: 506 }} />
+          <SectionHead n="3" title="Projects" note="things I've built" sticker={{ src: maomaoPoint, kind: "point", w: 380, h: 506 }} />
 
           <h3 className="sub reveal">Applied AI &amp; infrastructure</h3>
           <div className="feat">
@@ -239,7 +224,7 @@ export default function App() {
 
         {/* ── §4 Publications ─────────────────────────────── */}
         <section id="publications" className="wrap sec">
-          <SectionHead n="4" title="Publications" sticker={{ src: maomaoStudy, kind: "study", w: 339, h: 322 }} />
+          <SectionHead n="4" title="Publications" note="the papers" sticker={{ src: maomaoStudy, kind: "study", w: 339, h: 322 }} />
           <div className="papers">
             {publications.map((p, i) => (
               <Box key={p.key} id={i === 0 ? "publications" : undefined} label="paper" as="article" className="paper reveal">
@@ -288,7 +273,7 @@ export default function App() {
 
         {/* ── §5 Correspondence ───────────────────────────── */}
         <section id="contact" className="wrap sec">
-          <SectionHead n="5" title="Correspondence" sticker={{ src: anyaFlower, kind: "flower", w: 360, h: 402 }} />
+          <SectionHead n="5" title="Correspondence" note="say hi!" sticker={{ src: anyaFlower, kind: "flower", w: 360, h: 402 }} />
           <Box id="contact" label="contact" className="contact reveal">
             <div className="contact__intro">
               <p className="contact__lead">Let's build something.</p>
