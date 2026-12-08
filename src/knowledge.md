@@ -111,7 +111,15 @@ The survey "From Models to Agents" was written by Tajamul Ashraf, Rozain Shakeel
 keywords: project, projects, built, build, made, portfolio, repos
 go: projects
 
-A few favourites: RepoMind AI, the Airline Fuel Optimization Agent, the HPC Cluster Admin Portal, a RISC-V simulator and a Digital Signal Generator. Ask about any of them by name.
+A few favourites: Rules vs LLMs, RepoMind AI, the Airline Fuel Optimization Agent, the HPC Cluster Admin Portal, a RISC-V simulator and a Digital Signal Generator. Ask about any of them by name.
+
+## Rules vs LLMs
+type: project
+keywords: rules vs llms, rules, llm, llms, tax, income tax, nyc 311, data quality, benchmark, gemini, hinglish, cost, accuracy, empirical, when to use an llm
+link: Code | https://github.com/RozainMalik/rules-vs-llms
+go: projects
+
+Rules vs LLMs asks when you should write a plain rule, when to use statistics, and when an LLM is actually worth its cost. It builds the same systems several ways and measures accuracy, consistency, latency and cost. Project A is an Indian income-tax engine: the rules engine was correct on every test case, while an LLM computing tax directly was right only 16–21% of the time and gave different answers to the same question. Project B is a data-quality layer for 292K NYC 311 service requests, comparing rules, statistics and LLM review on 12 injected corruption types. LLMs earned their cost on messy text: the parser read 49 of 50 English and Hinglish descriptions correctly with zero unsafe guesses. Built in Python with Gemini, pandas, scikit-learn and pytest.
 
 ## RepoMind AI
 type: project

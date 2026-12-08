@@ -13,7 +13,7 @@ export const profile = {
     text: "ya Allah, iss baar bacha lena",
     translation: "O God, please save me this time",
   },
-  meta: ["B.Tech IT, NIT Srinagar", "Srinagar, Kashmir"],
+  meta: ["Srinagar", "Srinagar, Kashmir"],
   email: "rozainmalik04@gmail.com",
   github: "https://github.com/RozainMalik",
   linkedin: "https://www.linkedin.com/in/rozain-shakeel-a19b63295/",
@@ -81,6 +81,14 @@ export const journey = [
 
 // Pulled from github.com/RozainMalik. `flow` is the real pipeline from each README.
 export const featured = [
+  {
+    title: "Rules vs LLMs",
+    kind: "Empirical study · when is an LLM worth it?",
+    desc: "When is an LLM actually worth its cost? Builds an income-tax engine and a data-quality layer for 292K NYC 311 records several ways, then measures accuracy, consistency, latency and cost. Rules won on calculation; LLMs won on messy English and Hinglish text.",
+    flow: ["same task", "rules · stats · LLM", "oracle tests", "hybrid design"],
+    tech: ["Python", "Gemini", "pandas", "scikit-learn", "pytest"],
+    link: gh("rules-vs-llms"),
+  },
   {
     title: "RepoMind AI",
     kind: "Local-first RAG",

@@ -16,6 +16,19 @@ import Figure from "./components/Figures";
 import { ground } from "./ground";
 import { profile, interests, journey, featured, systems, publications } from "./data";
 
+// Decorative twinkles around the hero: position, colour, size, timing.
+const SPARKLES = [
+  { ch: "✦", left: "2%", top: "14%", "--c": "var(--accent)", "--s": "20px", "--d": "2.8s" },
+  { ch: "✧", left: "46%", top: "6%", "--c": "var(--sky)", "--s": "16px", "--d": "3.4s", "--dl": ".6s" },
+  { ch: "✦", left: "52%", top: "58%", "--c": "var(--lav)", "--s": "14px", "--d": "2.4s", "--dl": "1.1s" },
+  { ch: "♡", left: "38%", top: "88%", "--c": "var(--accent)", "--s": "15px", "--d": "3s", "--dl": ".3s" },
+  { ch: "✧", left: "96%", top: "22%", "--c": "var(--sun)", "--s": "18px", "--d": "2.6s", "--dl": "1.4s" },
+  { ch: "✦", left: "92%", top: "86%", "--c": "var(--mint)", "--s": "13px", "--d": "3.2s", "--dl": ".9s" },
+  // Manga sound effects
+  { ch: "POW!", sfx: true, left: "40%", top: "17%", "--c": "var(--sun-fill)", "--r": "-12deg", "--d": "3.6s" },
+  { ch: "ZOOM", sfx: true, left: "43%", top: "84%", "--c": "var(--sky)", "--r": "8deg", "--d": "4.2s", "--dl": "1.2s" },
+];
+
 const openBot = () => window.dispatchEvent(new Event("open-bot"));
 
 function useCopy() {
@@ -82,6 +95,9 @@ export default function App() {
       <main>
         {/* ── Hero ─────────────────────────────────────────── */}
         <section id="top" className="hero wrap">
+          <span className="sparkles" aria-hidden="true">
+            {SPARKLES.map(({ ch, sfx, ...style }, i) => <i key={i} className={sfx ? "sfx" : undefined} style={style}>{ch}</i>)}
+          </span>
           <div className="hero__grid">
             <div>
               <p className="hero__meta">{profile.meta.join("  ·  ")}</p>
