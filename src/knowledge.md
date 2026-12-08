@@ -194,7 +194,7 @@ Rozain is based in Srinagar, Kashmir.
 ## Personality
 keywords: fun, fact, funny, joke, personality, hobby, hobbies, motto, tagline, life
 
-In her own words: "Half my time goes to shipping web apps, the other half to figuring out why a model clicked the wrong button, and most of the time to ya Allah, iss baar bacha lena" (O God, please save me this time).
+In her own words: "Half my time goes to shipping web apps, the other half to figuring out why a model clicked the wrong button.
 
 ## Greeting
 type: chat
