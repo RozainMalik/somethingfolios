@@ -40,8 +40,8 @@ export const interests = ["multimodal systems", "agentic AI", "visual grounding"
 
 // From the tech stack on github.com/RozainMalik
 export const skills = {
-  Languages: ["Python", "C", "C++", "C#", "JavaScript"],
-  "ML & AI": ["PyTorch", "TensorFlow", "Hugging Face", "OpenCV", "LangGraph", "Ollama"],
+  Languages: ["Python", "C", "C++", "C#", "JavaScript", "TypeScript"],
+  "ML & AI": ["PyTorch", "TensorFlow", "Hugging Face", "OpenCV", "scikit-learn", "XGBoost", "LangGraph", "Ollama"],
   "Web & backend": ["React", "Django", "FastAPI", ".NET", "Tailwind CSS"],
   "Data & infra": ["PostgreSQL", "MySQL", "Qdrant", "Docker", "Slurm / HPC"],
 };
@@ -98,6 +98,14 @@ export const featured = [
     link: gh("RepoMind-AI"),
   },
   {
+    title: "Veriskan",
+    kind: "Fraud scoring · three-tier policy",
+    desc: "Scores credit-card transactions and decides whether to approve, ask for extra verification or block. The cutoffs are tuned against a business cost model, and every score comes with the features that drove it. On 56,962 held-out transactions it blocked or challenged 88 of 98 frauds and wrongly blocked 4 legitimate customers.",
+    flow: ["transaction", "XGBoost score", "cost-tuned cutoffs", "approve · verify · block"],
+    tech: ["Python", "XGBoost", "scikit-learn", "pandas", "pytest"],
+    link: gh("veriskan"),
+  },
+  {
     title: "Airline Fuel Optimization Agent",
     kind: "Dispatcher tool · POC",
     desc: "Takes a filed flight plan, weather and an aircraft profile, searches alternate routes and cruise altitudes, and recommends the fuel-optimal option with a plain-language rationale.",
@@ -118,9 +126,9 @@ export const featured = [
 export const systems = [
   {
     fig: "riscv",
-    title: "RISC-V (RV32I) Simulator",
-    desc: "Simulates RISC-V assembly programs register by register, modeling instruction execution and memory.",
-    tech: ["C++"],
+    title: "RISC-V (RV32IM) Simulator",
+    desc: "An assembler and simulator that runs in the browser. Write assembly, step forwards or backwards through it, and watch registers, memory and a cycle-accurate 5-stage pipeline update, with forwarding, stalls and branch flushes shown as they happen.",
+    tech: ["TypeScript", "React", "CodeMirror", "Vitest"],
     link: gh("riscV"),
   },
   {
@@ -129,6 +137,14 @@ export const systems = [
     desc: "Line coding (NRZ-L, NRZ-I, Manchester, AMI, B8ZS, HDB3) with decoders, plus PCM and delta modulation. Terminal and GUI.",
     tech: ["C++", "SFML", "ncurses"],
     link: gh("LineEncoding"),
+  },
+  {
+    fig: "sheen",
+    title: "Sheen",
+    desc: "Sheen is Kashmiri for snow. A small browser game about a quiet walk for two through an old Kashmiri lane in winter, with a kahwa stall, a snowman to build and a cat to pet.",
+    tech: ["TypeScript", "PixiJS", "WebGL"],
+    link: gh("Sheen"),
+    demo: "https://sheeeeene.vercel.app/",
   },
 ];
 

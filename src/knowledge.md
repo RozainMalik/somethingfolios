@@ -111,7 +111,7 @@ The survey "From Models to Agents" was written by Tajamul Ashraf, Rozain Shakeel
 keywords: project, projects, built, build, made, portfolio, repos
 go: projects
 
-A few favourites: Rules vs LLMs, RepoMind AI, the Airline Fuel Optimization Agent, the HPC Cluster Admin Portal, a RISC-V simulator and a Digital Signal Generator. Ask about any of them by name.
+A few favourites: Rules vs LLMs, RepoMind AI, Veriskan, the Airline Fuel Optimization Agent, the HPC Cluster Admin Portal, a RISC-V simulator, a Digital Signal Generator and Sheen, a snowy browser game. Ask about any of them by name.
 
 ## Rules vs LLMs
 type: project
@@ -128,6 +128,14 @@ link: Code | https://github.com/RozainMalik/RepoMind-AI
 go: projects
 
 RepoMind AI is a local-first RAG tool: paste a GitHub URL and ask questions about the code. Every answer cites the exact files and line ranges it came from, and everything runs locally. It clones, chunks, embeds and retrieves the repo, built with FastAPI, PostgreSQL, Qdrant, Ollama and React.
+
+## Veriskan
+type: project
+keywords: veriskan, fraud, fraud detection, credit card, transaction, bank, risk, xgboost, shap, step-up, classifier
+link: Code | https://github.com/RozainMalik/veriskan
+go: projects
+
+Veriskan scores credit-card transactions for fraud and decides whether to approve, ask for extra verification or block. An XGBoost model does the scoring, the two cutoffs are tuned against a business cost model, and every score comes with SHAP reason codes. On a held-out test set of 56,962 transactions with 98 frauds, it blocked 78, sent 10 to verification and missed 10, while wrongly blocking 4 legitimate customers. Built in Python with XGBoost, scikit-learn, pandas and pytest.
 
 ## Airline Fuel Optimization Agent
 type: project
@@ -147,11 +155,11 @@ The HPC Cluster Admin Portal is a web portal for running a Slurm HPC cluster: cr
 
 ## RISC-V simulator
 type: project
-keywords: risc, riscv, risc-v, rv32i, simulator, assembly, cpu, architecture
+keywords: risc, riscv, risc-v, rv32i, rv32im, simulator, assembler, assembly, cpu, pipeline, hazards, forwarding, architecture
 link: Code | https://github.com/RozainMalik/riscV
 go: projects
 
-The RISC-V (RV32I) Simulator runs RISC-V assembly programs register by register, modelling instruction execution and memory. Written in C++.
+The RISC-V (RV32IM) Simulator is an assembler and simulator that runs in the browser. You write assembly, step forwards or backwards through it, and watch the registers, memory and machine code update. It models a cycle-accurate 5-stage pipeline and shows forwarding, load-use stalls and branch flushes as they happen. Built with TypeScript, React and CodeMirror; it began as a C++ simulator, which is still in the repo.
 
 ## Digital Signal Generator
 type: project
@@ -161,10 +169,19 @@ go: projects
 
 The Digital Signal Generator implements line coding (NRZ-L, NRZ-I, Manchester, AMI, B8ZS, HDB3) with decoders, plus PCM and delta modulation, with both a terminal and a GUI. Built in C++ with SFML and ncurses.
 
-## Skills
-keywords: skill, skills, stack, tech, technologies, languages, tools, know, python, c, c++, c#, javascript, pytorch, tensorflow, hugging face, opencv, langgraph, react, django, fastapi, .net, tailwind, postgresql, mysql, docker, programming
+## Sheen
+type: project
+keywords: sheen, snow, game, walk, winter, lane, kahwa, snowman, pixi, pixijs, webgl
+link: Play it | https://sheeeeene.vercel.app/
+link: Code | https://github.com/RozainMalik/Sheen
+go: projects
 
-Languages: Python, C, C++, C#, JavaScript. ML and AI: PyTorch, TensorFlow, Hugging Face, OpenCV, LangGraph, Ollama. Web and backend: React, Django, FastAPI, .NET, Tailwind CSS. Data and infra: PostgreSQL, MySQL, Qdrant, Docker, Slurm/HPC.
+Sheen is Kashmiri for snow. It's a small browser game about a quiet walk for two through an old Kashmiri lane in winter, with a kahwa stall, a snowman to build and a cat to pet. Built with TypeScript and PixiJS.
+
+## Skills
+keywords: skill, skills, stack, tech, technologies, languages, tools, know, python, c, c++, c#, javascript, typescript, scikit-learn, xgboost, pytorch, tensorflow, hugging face, opencv, langgraph, react, django, fastapi, .net, tailwind, postgresql, mysql, docker, programming
+
+Languages: Python, C, C++, C#, JavaScript, TypeScript. ML and AI: PyTorch, TensorFlow, Hugging Face, OpenCV, scikit-learn, XGBoost, LangGraph, Ollama. Web and backend: React, Django, FastAPI, .NET, Tailwind CSS. Data and infra: PostgreSQL, MySQL, Qdrant, Docker, Slurm/HPC.
 
 ## Contact
 keywords: contact, email, mail, reach, hire, hiring, collaborate, collaboration, talk, connect, message, available, opportunity

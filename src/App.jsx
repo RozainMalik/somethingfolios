@@ -18,7 +18,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 const ME = `${profile.first} ${profile.last}`;
 
 // Which det-id the agent in model view can look for, per project.
-const projectIds = { "Rules vs LLMs": "rules", "RepoMind AI": "repomind", "RISC-V (RV32I) Simulator": "riscv" };
+const projectIds = { "Rules vs LLMs": "rules", "RepoMind AI": "repomind", "RISC-V (RV32IM) Simulator": "riscv" };
 
 function useCopy() {
   const [copied, setCopied] = useState(null);
@@ -215,7 +215,10 @@ export default function App() {
               <li key={p.title}>
                 <h3 data-det="title" data-det-id={projectIds[p.title]}><a href={p.link} {...ext}>{p.title}</a></h3>
                 <p data-det="text">{p.desc}</p>
-                <p className="meta" data-det="text">{p.tech.join(" · ")}</p>
+                <p className="meta" data-det="text">
+                  {p.tech.join(" · ")}
+                  {p.demo && <> · <a href={p.demo} {...ext} aria-label={`${p.title} live demo`}>live demo</a></>}
+                </p>
               </li>
             ))}
           </ul>
